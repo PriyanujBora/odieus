@@ -40,18 +40,24 @@ async function detectBrowser() {
 const COLOUR_LOGOS = new Set(['chrome', 'firefox', 'edge', 'brave', 'opera', 'vivaldi']);
 
 /**
- * A browser's logo in the text colour. Where a colour version exists it sits
- * underneath and fades in when the button is hovered or focused.
+ * A browser's logo as an outline in the text colour: the mark's shapes are
+ * traced, not filled, with a hairline that stays the same width whatever the
+ * logo's own viewBox. Where a colour version exists it sits underneath and
+ * fades in when the button is hovered or focused.
  */
 function logo(kind) {
   const [viewBox, d] = LOGOS[kind];
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   svg.setAttribute('viewBox', viewBox);
-  svg.setAttribute('fill', 'currentColor');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '1.25');
+  svg.setAttribute('stroke-linejoin', 'round');
   svg.setAttribute('aria-hidden', 'true');
   svg.classList.add('logo-mono');
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   path.setAttribute('d', d);
+  path.setAttribute('vector-effect', 'non-scaling-stroke');
   svg.append(path);
 
   const wrap = document.createElement('span');
@@ -190,6 +196,19 @@ function svg(name, size = 14) {
   t.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
   return t.content.firstElementChild;
 }
+/** The odieus mark, working, as the extension's side panel shows it (lib/icons.ts scanMark). */
+let scanIds = 0;
+function scanMark() {
+  const id = `scan-cut-${++scanIds}`;
+  const t = document.createElement('template');
+  t.innerHTML =
+    `<svg class="scan" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">` +
+    `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">` +
+    `<rect width="24" height="24" fill="#fff"/><rect class="scan-move" y="10.25" width="24" height="3.5" fill="#000"/></mask>` +
+    `<circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="3" mask="url(#${id})"/>` +
+    `<line class="scan-move scan-beam" x1="1.5" y1="12" x2="22.5" y2="12" stroke-width="1.75" stroke-linecap="round"/></svg>`;
+  return t.content.firstElementChild;
+}
 function el(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
@@ -309,7 +328,7 @@ function setUpDemo() {
     thread.replaceChildren(el('div', 'u-msg', scene.q));
     const trace = el('div', 'trace live');
     const label = el('span', 'label', 'Searching history…');
-    trace.append(svg('chevron'), label);
+    trace.append(svg('chevron'), scanMark(), label);
     thread.append(trace);
 
     await sleep(1100);

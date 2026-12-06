@@ -1,5 +1,5 @@
 /*
- * Browser logos, one colour (currentColor).
+ * Browser logos, one colour (currentColor); main.js draws them as outlines.
  * Chrome, Firefox, Brave, Opera, Vivaldi and Arc: Simple Icons (CC0 1.0), simpleicons.org.
  * Edge: Font Awesome Free (CC BY 4.0), fontawesome.com/license/free.
  * The logos are trademarks of their owners and name the browser the button installs into.
