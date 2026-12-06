@@ -3,8 +3,6 @@
  * visitor is using, and plays the panel demo.
  */
 
-import { LOGOS } from './logos.js';
-
 // The store listings. Replace the IDs once each store has published odieus.
 const STORES = {
   chrome: 'https://chromewebstore.google.com/detail/odieus/CHROME_EXTENSION_ID',
@@ -35,37 +33,17 @@ async function detectBrowser() {
   return { kind: 'other' };
 }
 
-// Browsers with a full-colour logo in logos/. Arc has none, so it keeps its
-// single-colour mark even on hover.
-const COLOUR_LOGOS = new Set(['chrome', 'firefox', 'edge', 'brave', 'opera', 'vivaldi']);
+// Browsers with a logo in logos/. Arc has none, so its button is text only.
+const LOGOS = new Set(['chrome', 'firefox', 'edge', 'brave', 'opera', 'vivaldi']);
 
-/**
- * A browser's logo as a line icon in the text colour (logos.js). Where a
- * colour version exists it sits underneath and fades in when the button is
- * hovered or focused.
- */
-function logo(kind) {
-  const t = document.createElement('template');
-  t.innerHTML = `<svg class="logo-mono" viewBox="2.25 2.25 19.5 19.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LOGOS[kind]}</svg>`;
-  const svg = t.content.firstElementChild;
-
-  const wrap = document.createElement('span');
-  wrap.className = 'icon logo';
-  wrap.append(svg);
-  if (COLOUR_LOGOS.has(kind)) {
-    const img = document.createElement('img');
-    img.src = `logos/${kind}.svg`;
-    img.alt = '';
-    img.decoding = 'async';
-    img.className = 'logo-colour';
-    wrap.append(img);
-  }
-  return wrap;
-}
-
-function setIcon(button, icon) {
+function setLogo(button, kind) {
   button.querySelector('.icon')?.remove();
-  button.prepend(icon);
+  if (!LOGOS.has(kind)) return;
+  const img = document.createElement('img');
+  img.src = `logos/${kind}.svg`;
+  img.alt = '';
+  img.className = 'icon';
+  button.prepend(img);
 }
 
 function storeLinks(except) {
@@ -99,7 +77,7 @@ async function setUpButtons() {
     for (const a of ctas) {
       a.href = STORES[browser.store];
       a.querySelector('.label').textContent = `Add to ${browser.name}`;
-      setIcon(a, logo(LOGOS[browser.kind] ? browser.kind : browser.store));
+      setLogo(a, browser.kind);
     }
     // Chromium browsers other than Chrome install from the Chrome Web Store.
     if (browser.store === 'chrome' && browser.kind !== 'chrome') for (const n of notes) n.textContent = `Free with your own AI key · From the Chrome Web Store`;
@@ -112,7 +90,7 @@ async function setUpButtons() {
     safari: ['Not available for Safari', "Safari doesn't let extensions read history."],
   }[browser.kind];
   if (!unsupported) {
-    for (const a of ctas) setIcon(a, logo('chrome'));
+    for (const a of ctas) setLogo(a, 'chrome');
     showAlso('Also for ', storeLinks('chrome'));
     return;
   }
