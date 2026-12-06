@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  Frames the raw captures from shots.mjs for the store listings, in the
+  landing page's look: near-black, one amber light, Inter, two-tone headings.
+  Parameters come in the hash as JSON: layout, img, title, sub, raw.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Inter;
+        font-weight: 100 900;
+        src: url(../../site/fonts/inter-latin-opsz.woff2) format('woff2-variations');
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; }
+      body {
+        background:
+          radial-gradient(60% 70% at 0% 100%, oklch(0.75 0.16 55 / 16%), transparent 70%),
+          radial-gradient(50% 60% at 100% 0%, oklch(0.82 0.13 68 / 7%), transparent 70%),
+          oklch(0.13 0 0);
+        color: oklch(0.985 0 0);
+        font-family: Inter, system-ui, sans-serif;
+        letter-spacing: 0.2px;
+        -webkit-font-smoothing: antialiased;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.3px; }
+      .brand img { width: 36px; height: 36px; }
+      h1 { margin: 0; font-weight: 600; letter-spacing: -1.2px; text-wrap: balance; }
+      p { margin: 0; color: oklch(0.7 0 0); text-wrap: pretty; }
+      .card {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 0 0 1px oklch(1 0 0 / 10%), 0 40px 90px -30px oklch(0 0 0 / 90%), 0 0 80px -20px oklch(0.75 0.16 55 / 30%);
+      }
+      .card img { display: block; }
+
+      /* 1280×800 screenshot: words left, the panel right */
+      .panel, .settings { display: grid; grid-template-columns: 1fr auto; align-items: center; height: 100%; padding: 0 112px 0 96px; gap: 72px; }
+      .panel .words, .settings .words { display: grid; gap: 22px; align-content: center; }
+      .panel .brand, .settings .brand { position: absolute; top: 72px; left: 96px; }
+      .panel h1, .settings h1 { font-size: 54px; line-height: 1.06; }
+      .panel p, .settings p { font-size: 21px; line-height: 1.5; max-width: 470px; }
+      .panel .card img { width: 400px; height: 720px; }
+      .settings .card img { max-height: 700px; max-width: 600px; }
+      .settings { grid-template-columns: 1fr auto; }
+
+      /* 440×280 small promo tile */
+      .tile { display: grid; place-content: center; justify-items: center; gap: 14px; height: 100%; text-align: center; }
+      .tile img { width: 72px; height: 72px; }
+      .tile .name { font-size: 34px; font-weight: 600; letter-spacing: -0.6px; }
+      .tile p { font-size: 16px; margin-top: -6px; }
+
+      /* 1400×560 marquee */
+      .marquee { display: grid; grid-template-columns: 1fr 440px; height: 100%; padding: 0 120px 0 112px; gap: 80px; }
+      .marquee .words { display: grid; gap: 22px; align-content: center; }
+      .marquee h1 { font-size: 60px; line-height: 1.04; }
+      .marquee p { font-size: 22px; }
+      .marquee .card { margin-top: 64px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+      .marquee .card img { width: 440px; height: 792px; }
+
+      /* 300×300 logo */
+      .logo { display: grid; place-items: center; height: 100%; background: transparent; }
+      body:has(.logo) { background: transparent; }
+      .logo img { width: 300px; height: 300px; }
+    </style>
+  </head>
+  <body>
+    <script>
+      const o = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+      const icon = '../../site/icon.svg';
+      const brand = `<div class="brand"><img src="${icon}" alt="">odieus</div>`;
+      const words = `<div class="words"><h1>${o.title ?? ''}</h1><p>${o.sub ?? ''}</p></div>`;
+      const card = o.img ? `<div class="card"><img src="${o.raw}/${o.img}.png" alt=""></div>` : '';
+      document.body.innerHTML = {
+        panel: `<main class="panel">${brand}${words}${card}</main>`,
+        settings: `<main class="settings">${brand}${words}${card}</main>`,
+        tile: `<main class="tile"><img src="${icon}" alt=""><div class="name">odieus</div><p>Find any page you’ve seen.</p></main>`,
+        marquee: `<main class="marquee"><div class="words"><div class="brand"><img src="${icon}" alt="">odieus</div><h1>${o.title}</h1><p>${o.sub}</p></div>${card}</main>`,
+        logo: `<main class="logo"><img src="../../assets/icon.svg" alt=""></main>`,
+      }[o.layout];
+    </script>
+  </body>
+</html>

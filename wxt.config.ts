@@ -10,7 +10,7 @@ export default defineConfig({
     sourcesTemplate: 'odieus-{{version}}-sources.zip',
     // The search model is downloaded again by `npm install`; the website and
     // research notes are not part of the extension.
-    excludeSources: ['public/models/**', 'site/**', 'wrangler.jsonc', 'reports/**', 'research_notes/**', 'assets/logo-concepts/**'],
+    excludeSources: ['public/models/**', 'site/**', 'wrangler.jsonc', 'reports/**', 'research_notes/**', 'store/**'],
   },
   // `npm run dev` opens Chrome with its own profile kept in .wxt/chrome-data,
   // so your saved key, settings and archive survive restarts of the dev server.

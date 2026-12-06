@@ -18,6 +18,7 @@
     "e2e": "node scripts/e2e/chrome.mjs",
     "e2e:firefox": "node scripts/e2e/firefox.mjs",
     "e2e:live": "node scripts/e2e/live.mjs",
+    "store:shots": "node scripts/store/shots.mjs",
     "site:build": "node scripts/build-site.mjs",
     "site:dev": "wrangler dev --port 8787",
     "site:deploy": "wrangler deploy"

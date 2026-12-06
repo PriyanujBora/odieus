@@ -72,9 +72,9 @@ export class Cdp {
 /**
  * Starts a headless Chrome with the given profile. Returns the protocol
  * connection, helpers to attach to targets and open tabs, and the process.
- * `hostRules` maps test host names to the local server.
+ * `hostRules` maps test host names to the local server; `args` adds flags.
  */
-export function launchChrome({ profile, out, hostRules }) {
+export function launchChrome({ profile, out, hostRules, args = [] }) {
   const proc = spawn(
     findChrome(),
     [
@@ -88,6 +88,7 @@ export function launchChrome({ profile, out, hostRules }) {
       '--disable-sync',
       '--disable-background-networking',
       '--disable-component-update',
+      ...args,
       'about:blank',
     ],
     { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] },
