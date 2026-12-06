@@ -1,0 +1,635 @@
+body.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  min-width: 280px;
+}
+
+/* ---------- Top bar ---------- */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 5;
+  background: transparent;
+}
+.progress > div {
+  height: 100%;
+  width: 100%;
+  background: var(--fg);
+  opacity: 0.5;
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  transition: transform var(--dur-overlay) var(--ease-out);
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding: 0 6px 0 14px;
+  flex: none;
+}
+.status {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.status.warn {
+  color: var(--destructive);
+}
+
+/* ---------- Thread ---------- */
+.thread {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 4px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* ---------- Home: nothing asked yet ----------
+   The composer sits a little above the middle, the heading above it and the
+   examples below, so the first thing to do is the obvious one. Once a question
+   is asked the composer moves to the bottom and the thread takes the space. */
+.empty {
+  display: flex;
+  justify-content: center;
+  padding: 0 8px 24px;
+  text-align: center;
+  animation: enter var(--dur-overlay) var(--ease-out);
+}
+.empty h1 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.home .thread {
+  flex: 1 1 0;
+  justify-content: flex-end;
+  overflow: visible;
+}
+.home .dock::before {
+  display: none;
+}
+.below {
+  display: none;
+}
+.home .below {
+  display: flex;
+  flex: 1.4 1 0;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  padding: 14px 14px 12px;
+  animation: enter var(--dur-overlay) var(--ease-out);
+}
+.examples {
+  display: flex;
+  flex-direction: column;
+  margin: 0 -8px;
+}
+.example {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: var(--text-md);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+.example > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.example .icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: var(--fg-faint);
+}
+.example:active {
+  transform: scale(0.98);
+}
+.example:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .example:hover {
+    background: var(--surface);
+    color: var(--fg);
+  }
+  .example:hover .icon {
+    color: var(--fg-muted);
+  }
+}
+.fineprint {
+  margin-top: auto;
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  text-align: center;
+  text-wrap: balance;
+}
+.callout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+}
+.callout > div {
+  flex: 1;
+  min-width: 0;
+}
+.callout .icon {
+  color: var(--fg-muted);
+}
+
+/* ---------- A question and its answer ---------- */
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: enter var(--dur-overlay) var(--ease-out);
+}
+.question {
+  align-self: flex-end;
+  max-width: 88%;
+  padding: 7px 12px;
+  border-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-sm);
+  background: var(--surface);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--text-md);
+}
+
+/* Activity: one line while collapsed, each step one line inside. */
+.trace {
+  margin: 0 -6px;
+}
+.trace > summary,
+.step > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  list-style: none;
+  cursor: pointer;
+  color: var(--fg-muted);
+  user-select: none;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.trace > summary::-webkit-details-marker,
+.step > summary::-webkit-details-marker {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .trace > summary:hover,
+  .step > summary:hover {
+    background: var(--surface);
+    color: var(--fg);
+  }
+}
+.trace > summary .chev,
+.step > summary .chev {
+  width: 14px;
+  height: 14px;
+  color: var(--fg-faint);
+  transition: transform var(--dur) var(--ease-out);
+}
+.trace[open] > summary .chev,
+.step[open] > summary .chev {
+  transform: rotate(90deg);
+}
+.label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.label q {
+  quotes: '“' '”';
+  color: var(--fg);
+}
+.label q + q {
+  margin-left: 4px;
+}
+.time {
+  flex: none;
+  font-size: var(--text-sm);
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
+}
+.steps {
+  list-style: none;
+  margin: 2px 0 0 13px;
+  padding: 0 0 0 8px;
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+.step > summary .icon:not(.chev) {
+  width: 14px;
+  height: 14px;
+}
+.step.error > summary .icon:not(.chev) {
+  color: var(--destructive);
+}
+.faces {
+  display: flex;
+  flex: none;
+}
+.faces .favicon {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 1.5px var(--bg);
+}
+.faces .favicon + .favicon {
+  margin-left: -4px;
+}
+.step-body {
+  padding: 2px 0 8px 6px;
+}
+.reasoning {
+  padding: 2px 6px 8px 28px;
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+/* Running label: a soft light sweeping across the text. */
+.running .label {
+  color: transparent;
+  background: linear-gradient(90deg, var(--fg-muted) 0%, var(--fg-muted) 40%, var(--fg) 50%, var(--fg-muted) 60%, var(--fg-muted) 100%);
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* Page rows: in step results, suggestions and on-device answers. */
+.pages {
+  display: flex;
+  flex-direction: column;
+}
+.page-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 30px;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  color: var(--fg);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.page-row .title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-row .where {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fg-faint);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+@media (hover: hover) and (pointer: fine) {
+  .page-row:hover {
+    background: var(--surface);
+  }
+}
+.raw-toggle {
+  margin: 4px 0 0 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .raw-toggle:hover {
+    color: var(--fg);
+  }
+}
+.raw {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  max-height: 220px;
+  overflow: auto;
+  border-radius: var(--radius);
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  font: var(--text-xs) / 1.6 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--fg-muted);
+}
+
+/* The answer. */
+.answer {
+  font-size: var(--text-md);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.answer:empty {
+  display: none;
+}
+.answer ul,
+.answer ol {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.answer li::marker {
+  color: var(--fg-faint);
+}
+.answer strong {
+  font-weight: 600;
+}
+.answer code {
+  font: 0.9em var(--mono);
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--surface);
+}
+.answer .note {
+  color: var(--fg-muted);
+  font-size: var(--text-sm);
+}
+
+/* A cited page: favicon + title, reads as part of the sentence. */
+.cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 0 6px 0 4px;
+  margin: 0 1px;
+  vertical-align: bottom;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 500;
+  line-height: 1.6;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.cite .favicon {
+  width: 14px;
+  height: 14px;
+}
+.cite span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 28ch;
+}
+@media (hover: hover) and (pointer: fine) {
+  .cite:hover {
+    background: var(--surface-active);
+  }
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: -4px -6px 0;
+  color: var(--fg-faint);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.meta .btn {
+  color: var(--fg-faint);
+}
+.meta .stats {
+  padding: 0 4px;
+  cursor: default;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in oklch, var(--destructive) 30%, var(--border));
+  background: color-mix(in oklch, var(--destructive) 6%, var(--bg));
+}
+.error .icon {
+  margin-top: 2px;
+  color: var(--destructive);
+}
+.error p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Composer ---------- */
+.dock {
+  position: relative;
+  flex: none;
+  padding: 0 10px 10px;
+}
+.dock::before {
+  content: '';
+  position: absolute;
+  inset: -16px 0 100%;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+  pointer-events: none;
+}
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 7px 7px 7px 16px;
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+/* Focus shows as a firmer outline; the caret already says where typing goes. */
+.composer:focus-within {
+  border-color: color-mix(in oklch, var(--ring) 70%, transparent);
+}
+.composer textarea {
+  flex: 1;
+  min-height: 24px;
+  max-height: 160px;
+  margin: 4px 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-size: var(--text-md);
+  line-height: 24px;
+  field-sizing: content;
+}
+.composer textarea::placeholder {
+  color: var(--fg-faint);
+}
+.send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-fg);
+  cursor: pointer;
+  transition:
+    transform var(--dur-press) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+.send:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.send:active:not(:disabled) {
+  transform: scale(0.9);
+}
+.send:focus-visible {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ring);
+  outline: none;
+}
+
+/* Matches on this device, shown above the composer as you type. */
+.suggest {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(100% - 4px);
+  max-height: min(60vh, 360px);
+  overflow-y: auto;
+  padding: 4px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-pop);
+  transform-origin: bottom center;
+  animation: pop var(--dur) var(--ease-out);
+}
+/* On the home screen the matches open below the composer, over the examples. */
+.home .suggest {
+  top: calc(100% - 4px);
+  bottom: auto;
+  z-index: 2;
+  transform-origin: top center;
+  --pop-y: -4px;
+}
+.suggest-head {
+  padding: 6px 8px 4px;
+  color: var(--fg-faint);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+.suggest [role='option'] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 32px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.suggest [role='option'][aria-selected='true'] {
+  background: var(--surface);
+}
+.suggest .ask-row .title {
+  font-weight: 500;
+}
+.suggest .ask-row .icon {
+  color: var(--fg-muted);
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(var(--pop-y, 4px)) scale(0.98);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .running .label {
+    animation: none;
+    color: var(--fg-muted);
+    background: none;
+  }
+}
+.answer > .pages {
+  margin: 0 -6px;
+}
+.answer p + ul,
+.answer p + ol {
+  margin-top: -4px;
+}

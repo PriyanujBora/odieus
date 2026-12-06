@@ -1,0 +1,40 @@
+{
+  "name": "agent-history-search",
+  "description": "Privacy-first agentic search over your browser history",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run assets && wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "npm run assets && wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "npm run assets && wxt zip",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "postinstall": "wxt prepare && node scripts/prepare-assets.mjs",
+    "assets": "node scripts/prepare-assets.mjs",
+    "icons": "node scripts/icons.mjs",
+    "e2e": "node scripts/e2e/chrome.mjs",
+    "e2e:firefox": "node scripts/e2e/firefox.mjs",
+    "e2e:live": "node scripts/e2e/live.mjs",
+    "site:build": "node scripts/build-site.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "@mozilla/readability": "^0.6.0",
+    "idb": "^8.0.4",
+    "minisearch": "^7.2.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/chrome": "^0.3.9",
+    "fake-indexeddb": "^6.2.9",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2",
+    "web-ext": "^10.9.0",
+    "wxt": "^0.21.5"
+  }
+}

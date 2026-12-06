@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>odieus: find any page you've seen</title>
+    <meta name="description" content="Describe a page in your own words and odieus finds it in your browser history. Your history stays on your device." />
+    <link rel="canonical" href="https://odieus.com/" />
+    <meta name="theme-color" content="#09090a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://odieus.com/" />
+    <meta property="og:title" content="odieus" />
+    <meta property="og:description" content="Find any page you've seen. Describe it in your own words; your history stays on your device." />
+    <link rel="icon" href="icon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="icon-128.png" />
+    <link rel="preload" href="fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <!-- Icons from Lucide (ISC licence), drawn in the text colour. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></symbol>
+        <symbol id="i-order" viewBox="0 0 24 24"><path d="M12 3v6" /><circle cx="12" cy="12" r="3" /><path d="M12 15v6" /></symbol>
+        <symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1" /><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8" /><path d="M10 12h4" /></symbol>
+        <symbol id="i-keyboard" viewBox="0 0 24 24"><path d="M10 8h.01" /><path d="M12 12h.01" /><path d="M14 8h.01" /><path d="M16 12h.01" /><path d="M18 8h.01" /><path d="M6 8h.01" /><path d="M7 16h10" /><path d="M8 12h.01" /><rect width="20" height="16" x="2" y="4" rx="2" /></symbol>
+        <symbol id="i-laptop" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16" /></symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+        <symbol id="i-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" /><path d="m21 2-9.6 9.6" /><circle cx="7.5" cy="15.5" r="5.5" /></symbol>
+        <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" /></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+        <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol>
+        <symbol id="i-reload" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+        <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /><path d="M12 7v5l4 2" /></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+        <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" /><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z" /></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M20 7h-9" /><path d="M14 17H5" /><circle cx="17" cy="17" r="3" /><circle cx="7" cy="7" r="3" /></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></symbol>
+      </defs>
+    </svg>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="odieus, back to top"><img src="icon-48.png" width="22" height="22" alt="" />odieus</a>
+        <nav class="links" aria-label="Sections">
+          <a href="#search">Search</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">Questions</a>
+        </nav>
+        <a class="btn btn-sm" data-cta href="https://chromewebstore.google.com/"><span class="label">Add to Chrome</span></a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <canvas class="beams" aria-hidden="true" data-beams></canvas>
+        <h1>Find the page you forgot to bookmark.</h1>
+        <p class="lead">Describe it in your own words. odieus searches your browser history on this device and answers with the page.</p>
+        <div class="cta">
+          <a class="btn btn-lg" data-cta href="https://chromewebstore.google.com/">
+            <svg class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><use href="#i-plus" /></svg>
+            <span class="label">Add to Chrome</span>
+          </a>
+          <p class="cta-note" data-cta-note>Free with your own AI key</p>
+          <p class="cta-also" data-cta-also hidden></p>
+        </div>
+      </section>
+
+      <!-- The product, running -->
+      <section class="demo wrap" aria-label="How a question is answered">
+        <div class="frame demo-frame">
+          <canvas class="frame-light" aria-hidden="true" data-beams-still></canvas>
+          <div class="window" aria-hidden="true">
+            <div class="chrome">
+              <div class="tabstrip">
+                <div class="tab">
+                  <span class="tab-fav">W</span>
+                  <span class="tab-title">Suspension bridge – Wikipedia</span>
+                  <svg class="i" width="12" height="12"><use href="#i-x" /></svg>
+                </div>
+                <svg class="i newtab" width="14" height="14"><use href="#i-plus" /></svg>
+              </div>
+              <div class="toolbar">
+                <svg class="i" width="16" height="16"><use href="#i-left" /></svg>
+                <svg class="i dim" width="16" height="16"><use href="#i-right" /></svg>
+                <svg class="i" width="15" height="15"><use href="#i-reload" /></svg>
+                <span class="omnibox"><svg class="i" width="12" height="12"><use href="#i-lock" /></svg><span class="url">en.wikipedia.org/wiki/Suspension_bridge</span></span>
+                <span class="ext"><img src="icon-32.png" width="16" height="16" alt="" /></span>
+                <span class="avatar"></span>
+              </div>
+            </div>
+            <div class="viewport">
+              <article class="page">
+                <p class="page-kicker">From Wikipedia, the free encyclopedia</p>
+                <h4>Suspension bridge</h4>
+                <p>A suspension bridge carries its deck on vertical hangers from cables slung between towers. The cables pass over saddles at the top of each tower and are anchored at both ends.</p>
+                <p>Because the deck hangs rather than rests, it can move. Wind, traffic and even people walking in step can set it swaying, and engineers add dampers to keep that motion small.</p>
+                <p class="page-h">Design</p>
+                <p>The main cables take the load in tension, which lets the span be far longer than a beam bridge of the same weight.</p>
+              </article>
+              <div class="panel home" data-panel>
+                <div class="p-head">
+                  <span>1,284 pages</span>
+                  <span class="p-icons"><svg class="i" width="16" height="16"><use href="#i-edit" /></svg><svg class="i" width="16" height="16"><use href="#i-sliders" /></svg></span>
+                </div>
+                <div class="p-thread" data-thread><p class="p-heading">What did you see today?</p></div>
+                <div class="p-composer">
+                  <span class="p-input" data-input></span>
+                  <span class="p-send" data-send><svg class="i" width="16" height="16"><use href="#i-up" /></svg></span>
+                </div>
+                <div class="p-below">
+                  <span class="p-example"><svg class="i" width="16" height="16"><use href="#i-search" /></svg>What I read on github.com this week</span>
+                  <span class="p-example"><svg class="i" width="16" height="16"><use href="#i-clock" /></svg>The zillow.com page I opened yesterday</span>
+                  <span class="p-example"><svg class="i" width="16" height="16"><use href="#i-history" /></svg>What I opened right after docs.google.com</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="dock" role="tablist" aria-label="Kinds of question">
+          <button type="button" role="tab" aria-selected="true" data-scene="0"><svg class="i" width="16" height="16"><use href="#i-search" /></svg>What it was about</button>
+          <button type="button" role="tab" aria-selected="false" data-scene="1"><svg class="i" width="16" height="16"><use href="#i-clock" /></svg>When you saw it</button>
+          <button type="button" role="tab" aria-selected="false" data-scene="2"><svg class="i" width="16" height="16"><use href="#i-history" /></svg>What came before</button>
+        </div>
+        <p class="duo center caption" data-caption aria-live="polite"><strong>Ask the way you’d ask a friend.</strong> It searches by meaning, so you don’t need a single word from the title.</p>
+      </section>
+
+      <!-- Search -->
+      <section class="section wrap" id="search" aria-labelledby="search-h">
+        <h2 class="duo center" id="search-h"><strong>Search the way you remember.</strong> By what it was about, when you saw it, or what came right before.</h2>
+
+        <div class="bento">
+          <article class="card card-wide card-split">
+            <div class="card-text">
+              <h3><svg class="i" width="16" height="16"><use href="#i-search" /></svg>By meaning</h3>
+              <p>“The bridge that wobbled” finds a page called <em>Why the Millennium Bridge wobbled</em>, and its neighbours. A small model on your device does the matching.</p>
+            </div>
+            <div class="art map" aria-hidden="true">
+              <div class="map-dots" data-map></div>
+              <span class="map-query" style="left: 30%; top: 54%"><svg class="i" width="14" height="14"><use href="#i-search" /></svg>the bridge that wobbled</span>
+              <span class="map-hit" style="left: 57%; top: 22%"><b>Why the Millennium Bridge wobbled</b><i>youtube.com</i></span>
+              <span class="map-hit" style="left: 64%; top: 58%"><b>Tacoma Narrows Bridge (1940)</b><i>en.wikipedia.org</i></span>
+              <span class="map-hit" style="left: 46%; top: 86%"><b>Suspension bridge</b><i>en.wikipedia.org</i></span>
+              <span class="map-far" style="left: 8%; top: 14%">Sourdough starter, day 4</span>
+              <span class="map-far" style="left: 4%; top: 88%">useEffect – React</span>
+              <span class="map-far" style="left: 74%; top: 92%">Lisbon in three days</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="art week" aria-hidden="true" data-week></div>
+            <div class="card-text">
+              <h3><svg class="i" width="16" height="16"><use href="#i-calendar" /></svg>By when</h3>
+              <p>Ask about a day, an evening or last weekend, and it looks at what you opened then.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="art order" aria-hidden="true">
+              <ol>
+                <li><time>9:30</time><span class="dot"></span><span class="pagechip"><span class="fav" style="--c: oklch(0.58 0.15 250)">D</span><span class="t">Team standup notes</span><i>docs.google.com</i></span></li>
+                <li class="after"><span>right after</span></li>
+                <li class="lit"><time>9:34</time><span class="dot"></span><span class="pagechip"><span class="fav" style="--c: oklch(0.36 0 0)">G</span><span class="t">Fix flaky upload test · #482</span><i>github.com</i></span></li>
+                <li class="lit"><time>9:41</time><span class="dot"></span><span class="pagechip"><span class="fav" style="--c: oklch(0.3 0 0)">M</span><span class="t">AbortController – Web APIs</span><i>developer.mozilla.org</i></span></li>
+              </ol>
+            </div>
+            <div class="card-text">
+              <h3><svg class="i" width="16" height="16"><use href="#i-order" /></svg>By order</h3>
+              <p>Ask what came before or after a page, the way you actually remember browsing.</p>
+            </div>
+          </article>
+
+          <article class="card card-wide card-split">
+            <div class="card-text">
+              <h3><svg class="i" width="16" height="16"><use href="#i-archive" /></svg>Keeps everything</h3>
+              <p>Chrome deletes your history after 90 days. odieus keeps its own copy on your device until you delete it.</p>
+            </div>
+            <div class="art span" aria-hidden="true">
+              <div class="span-row">
+                <span class="span-label">Chrome</span>
+                <span class="span-track chrome-track"><span class="span-end">deleted</span></span>
+              </div>
+              <div class="span-row">
+                <span class="span-label">odieus</span>
+                <span class="span-track odieus-track"></span>
+              </div>
+              <div class="span-ruler">
+                <span style="left: 0">Today</span>
+                <span style="left: 24%">30 days</span>
+                <span style="left: 48%">90 days</span>
+                <span style="left: 72%">1 year</span>
+                <span style="left: 96%">2 years</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Shortcut -->
+      <section class="section wrap split-section" aria-labelledby="keys-h">
+        <div class="split-text">
+          <h2 class="duo" id="keys-h"><strong>One shortcut away.</strong> Open it on any page, ask, and get back to what you were doing.</h2>
+          <a class="btn" data-cta href="https://chromewebstore.google.com/"><span class="label">Add to Chrome</span></a>
+        </div>
+        <div class="keys-frame" aria-hidden="true">
+          <div class="keys">
+            <kbd class="key key-wide" data-key="alt">Alt</kbd>
+            <span class="key-plus">+</span>
+            <kbd class="key key-wider">Shift</kbd>
+            <span class="key-plus">+</span>
+            <kbd class="key">H</kbd>
+          </div>
+          <p class="keys-hints"><span><kbd>Enter</kbd> asks</span><span><kbd>Esc</kbd> stops</span><span><kbd data-key="mod">Ctrl</kbd><kbd>K</kbd> new search</span></p>
+        </div>
+      </section>
+
+      <!-- Privacy -->
+      <section class="section wrap" id="privacy" aria-labelledby="privacy-h">
+        <h2 class="duo center" id="privacy-h"><strong>Your history stays yours.</strong> With your own key, odieus talks to the AI directly. There’s no odieus server in between.</h2>
+
+        <div class="flow" aria-hidden="true">
+          <div class="flow-device">
+            <p class="flow-label"><svg class="i" width="14" height="14"><use href="#i-laptop" /></svg>This device</p>
+            <ul class="flow-rows">
+              <li><b>Team standup notes</b><i>docs.google.com</i><time>Mon 9:30</time></li>
+              <li><b>Suspension bridge</b><i>en.wikipedia.org</i><time>Mon 8:52</time></li>
+              <li><b>2-bed on Alder Street, open kitchen</b><i>zillow.com</i><time>Sun 16:12</time></li>
+              <li><b>Lisbon in three days</b><i>lonelyplanet.com</i><time>Sat 11:05</time></li>
+              <li><b>Kindle Paperwhite review</b><i>theverge.com</i><time>Thu 20:17</time></li>
+              <li><b>Row security policies</b><i>postgresql.org</i><time>Wed 14:03</time></li>
+              <li><b>Why the Millennium Bridge wobbled</b><i>youtube.com</i><time>Tue 21:41</time></li>
+            </ul>
+            <div class="flow-chips">
+              <span><svg class="i" width="13" height="13"><use href="#i-db" /></svg>Search index</span>
+              <span><svg class="i" width="13" height="13"><use href="#i-key" /></svg>API key</span>
+            </div>
+          </div>
+          <div class="flow-wire">
+            <div class="packet">
+              <p>the bridge that wobbled</p>
+              <p class="packet-sub">+ 5 closest matches</p>
+            </div>
+          </div>
+          <div class="flow-ai">
+            <p class="flow-label"><svg class="i" width="14" height="14"><use href="#i-cloud" /></svg>Your AI provider</p>
+            <p class="flow-ai-name">DeepSeek</p>
+            <p class="flow-ai-sub">Writes the answer. Keeps nothing for odieus.</p>
+          </div>
+          <div class="frame-caption">
+            <h3>Only what the answer needs.</h3>
+            <p>Your question and the few closest matches: their titles, addresses and visit times. Never your history.</p>
+          </div>
+        </div>
+
+        <p class="never" data-never>
+          <strong>Never stored at all.</strong>
+          <span>Banking.</span> <span>Mail.</span> <span>Health records.</span> <span>Sign-in pages.</span> <span>Incognito windows.</span> <span>Any site you exclude.</span>
+          <span>And when you clear your browser history, odieus clears it too.</span>
+        </p>
+      </section>
+
+      <!-- Pricing -->
+      <section class="section wrap" id="pricing" aria-labelledby="pricing-h">
+        <h2 class="duo center" id="pricing-h"><strong>Pricing</strong> Free with your own AI key. Pro is on its way.</h2>
+        <div class="plans">
+          <article class="plan">
+            <p class="plan-name">Own key</p>
+            <p class="price">Free</p>
+            <p class="plan-sub">You pay your AI provider directly. With DeepSeek that’s under a tenth of a cent a question.</p>
+            <ul class="ticks">
+              <li><svg class="i" width="16" height="16"><use href="#i-check" /></svg>Every feature</li>
+              <li><svg class="i" width="16" height="16"><use href="#i-check" /></svg>DeepSeek or any OpenAI-compatible provider</li>
+              <li><svg class="i" width="16" height="16"><use href="#i-check" /></svg>Your key never leaves your browser</li>
+            </ul>
+            <a class="btn" data-cta href="https://chromewebstore.google.com/"><span class="label">Add to Chrome</span></a>
+          </article>
+          <article class="plan">
+            <p class="plan-name">Pro</p>
+            <p class="price">Coming soon</p>
+            <p class="plan-sub">No key and no setup. AI usage is included in one monthly plan.</p>
+            <ul class="ticks">
+              <li><svg class="i" width="16" height="16"><use href="#i-check" /></svg>Everything in Own key</li>
+              <li><svg class="i" width="16" height="16"><use href="#i-check" /></svg>AI usage included</li>
+              <li><svg class="i" width="16" height="16"><use href="#i-check" /></svg>No API key to manage</li>
+            </ul>
+            <span class="btn btn-quiet" aria-disabled="true">Coming soon</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Questions -->
+      <section class="section wrap faq-section" id="faq" aria-labelledby="faq-h">
+        <h2 class="duo" id="faq-h"><strong>Questions</strong> What people ask before they add it.</h2>
+        <div class="faq">
+          <details>
+            <summary>Which browsers does it work in?<svg class="i" width="16" height="16"><use href="#i-plus" /></svg></summary>
+            <p>Chrome, Edge, Brave, Arc, Opera, Vivaldi and other Chromium browsers, and Firefox, on desktop. Not Safari, which doesn’t let extensions read history, and not on phones.</p>
+          </details>
+          <details>
+            <summary>Does it work without an AI key?<svg class="i" width="16" height="16"><use href="#i-plus" /></svg></summary>
+            <p>Yes. Search still finds the closest matching pages, all on your device. A key adds written answers and follow-up questions.</p>
+          </details>
+          <details>
+            <summary>What does the AI see?<svg class="i" width="16" height="16"><use href="#i-plus" /></svg></summary>
+            <p>Your question and the few pages that match it best: their titles, addresses and visit times, and saved page text only if it needs to read one. Never your whole history.</p>
+          </details>
+          <details>
+            <summary>What happens when I clear my browser history?<svg class="i" width="16" height="16"><use href="#i-plus" /></svg></summary>
+            <p>odieus deletes the same pages from its archive. You can turn this off in Settings. Pages the browser drops on its own after 90 days are kept until you delete them.</p>
+          </details>
+          <details>
+            <summary>Can I take my data with me, or delete it?<svg class="i" width="16" height="16"><use href="#i-plus" /></svg></summary>
+            <p>Export the whole archive as a file, or delete everything, from Settings at any time. Your browser history itself is never touched.</p>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <div class="closing">
+      <canvas class="closing-light" aria-hidden="true" data-beams-still></canvas>
+      <section class="final wrap">
+        <img src="icon-128.png" width="72" height="72" alt="" />
+        <h2 class="duo center"><strong>Stop retracing your steps.</strong> Add odieus and ask for the page instead.</h2>
+        <div class="cta">
+          <a class="btn btn-lg" data-cta href="https://chromewebstore.google.com/">
+            <svg class="icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><use href="#i-plus" /></svg>
+            <span class="label">Add to Chrome</span>
+          </a>
+          <p class="cta-note" data-cta-note>Free with your own AI key</p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="wrap footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="#top"><img src="icon-48.png" width="22" height="22" alt="" />odieus</a>
+            <p>Find any page you’ve seen.<br />Your history stays on your device.</p>
+          </div>
+          <nav aria-labelledby="f-product">
+            <h3 id="f-product">Product</h3>
+            <a href="#search">Search</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">Questions</a>
+          </nav>
+          <nav aria-labelledby="f-get">
+            <h3 id="f-get">Get odieus</h3>
+            <a data-store="chrome" href="https://chromewebstore.google.com/">Chrome Web Store</a>
+            <a data-store="edge" href="https://microsoftedge.microsoft.com/addons/">Edge Add-ons</a>
+            <a data-store="firefox" href="https://addons.mozilla.org/">Firefox Add-ons</a>
+          </nav>
+        </div>
+        <div class="wrap footer-base">
+          <p>© 2026 odieus · <a href="privacy.html">Privacy policy</a></p>
+          <p>Works in Chrome, Edge, Brave, Arc, Opera, Vivaldi and Firefox.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+node_modules
+.output
+.wxt
+stats.html
+*.log
+
+# Secrets and local-only settings
+.env
+.env.*
+.claude/settings.local.json
+
+# The search model (23 MB). `npm install` downloads it again from a pinned
+# revision and checks its hashes (scripts/prepare-assets.mjs).
+public/models/

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="manifest.open_in_tab" content="true" />
+    <title>odieus settings</title>
+  </head>
+  <body>
+    <main class="settings">
+      <header class="page-head">
+        <img src="/icon/48.png" width="40" height="40" alt="" />
+        <div>
+          <h1>odieus</h1>
+          <p class="muted">Changes save automatically.</p>
+        </div>
+      </header>
+
+      <!-- Shown once, in the tab that opens on install (options.html#welcome). -->
+      <section id="welcome" aria-labelledby="welcome-h" hidden>
+        <div class="section-head">
+          <h2 id="welcome-h">Welcome to odieus</h2>
+          <p class="muted">Three steps, about a minute.</p>
+        </div>
+        <ol class="group steps">
+          <li class="row" id="stepImport">
+            <span class="step-mark" aria-hidden="true"><span>1</span></span>
+            <div class="row-text">
+              <span class="label">Your history comes in</span>
+              <p id="welcomeImport" class="muted">Copying what your browser has kept, on this device.</p>
+            </div>
+          </li>
+          <li class="row" id="stepKey">
+            <span class="step-mark" aria-hidden="true"><span>2</span></span>
+            <div class="row-text">
+              <span class="label">Add your AI key</span>
+              <p id="welcomeKeyText" class="muted">
+                Get one from <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek</a>
+                and paste it under API key below. Searching on this device works without one.
+              </p>
+            </div>
+            <div class="row-control">
+              <button id="welcomeKey" class="btn outline sm" type="button">Add key</button>
+            </div>
+          </li>
+          <li class="row" id="stepOpen">
+            <span class="step-mark" aria-hidden="true"><span>3</span></span>
+            <div class="row-text">
+              <span class="label">Open odieus on any page</span>
+              <p id="welcomeOpen" class="muted">Click the odieus icon in the toolbar. Pin it from the extensions menu so it stays there.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="welcome-foot">
+          <button id="welcomeDone" class="btn sm" type="button">Done</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="ai-h">
+        <div class="section-head">
+          <h2 id="ai-h">AI</h2>
+          <p class="muted">Your question and the closest matches from your history go to this provider. Nothing else leaves this device.</p>
+        </div>
+        <div class="group">
+          <div class="row">
+            <div class="row-text">
+              <label for="apiKey">API key</label>
+              <p id="keyHint" class="muted">Kept in this browser's extension storage, on this device only. Never shown again once saved.</p>
+            </div>
+            <div class="row-control">
+              <div id="keySaved" class="inline" hidden>
+                <span class="pill"><span class="dot"></span>Saved</span>
+                <button id="replaceKey" class="btn outline sm" type="button">Replace</button>
+                <button id="removeKey" class="btn ghost sm" type="button">Remove</button>
+              </div>
+              <form id="keyForm" class="inline" autocomplete="off">
+                <div class="secret">
+                  <input
+                    id="apiKey"
+                    class="field"
+                    type="password"
+                    autocomplete="off"
+                    autocapitalize="off"
+                    spellcheck="false"
+                    placeholder="sk-…"
+                  />
+                  <button id="toggleKey" class="reveal" type="button" aria-label="Show key" aria-pressed="false" data-tip="Show key"></button>
+                </div>
+                <button class="btn sm" type="submit">Save</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-text">
+              <span class="label" id="thinking-l">Thinking</span>
+              <p class="muted">Off answers fastest and costs least. Turn it on for questions that need more reasoning.</p>
+            </div>
+            <div class="row-control">
+              <div id="effort" class="seg" role="radiogroup" aria-labelledby="thinking-l">
+                <button type="button" role="radio" data-value="none">Off</button>
+                <button type="button" role="radio" data-value="low">Low</button>
+                <button type="button" role="radio" data-value="high">High</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="row-text">
+              <span class="label">Connection</span>
+              <p id="testResult" class="muted" role="status">Checks the key and model. Uses no tokens.</p>
+            </div>
+            <div class="row-control">
+              <button id="testKey" class="btn outline sm" type="button">Test</button>
+            </div>
+          </div>
+
+          <details class="advanced">
+            <summary><span data-icon="chevron" data-icon-size="14"></span>Provider</summary>
+            <div class="row">
+              <div class="row-text">
+                <label for="baseUrl">Address</label>
+                <p class="muted">Any OpenAI-compatible API.</p>
+              </div>
+              <div class="row-control wide">
+                <input id="baseUrl" class="field mono" type="url" spellcheck="false" placeholder="https://api.deepseek.com" />
+              </div>
+            </div>
+            <div class="row">
+              <div class="row-text">
+                <label for="model">Model</label>
+              </div>
+              <div class="row-control wide">
+                <input id="model" class="field mono" type="text" spellcheck="false" placeholder="deepseek-flash" />
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section aria-labelledby="search-h">
+        <div class="section-head">
+          <h2 id="search-h">Search</h2>
+        </div>
+        <div class="group">
+          <div class="row">
+            <div class="row-text">
+              <label for="semanticSearch">Search by meaning</label>
+              <p class="muted">Finds “the math app where I typed integrals” even when no word matches. A small model inside the extension runs on this device.</p>
+              <p id="semanticStatus" class="muted sub"></p>
+            </div>
+            <div class="row-control">
+              <input id="semanticSearch" class="switch" type="checkbox" role="switch" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-text">
+              <label for="captureEnabled">Save page text</label>
+              <p class="muted">Search what pages said, not just their titles. Needs access to all sites; excluded sites are skipped.</p>
+            </div>
+            <div class="row-control">
+              <input id="captureEnabled" class="switch" type="checkbox" role="switch" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="privacy-h">
+        <div class="section-head">
+          <h2 id="privacy-h">Privacy</h2>
+        </div>
+        <div class="group">
+          <div class="row">
+            <div class="row-text">
+              <label for="mirrorDeletions">Mirror deletions</label>
+              <p class="muted">When you delete browser history, delete it here too. Pages the browser drops on its own after about 90 days are kept.</p>
+            </div>
+            <div class="row-control">
+              <input id="mirrorDeletions" class="switch" type="checkbox" role="switch" />
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-text">
+              <span class="label">Excluded sites</span>
+              <p id="excludedSummary" class="muted">Never stored and never sent to the AI.</p>
+            </div>
+            <div class="row-control">
+              <button id="editExcluded" class="btn outline sm" type="button" aria-expanded="false" aria-controls="excludedEditor">Edit</button>
+            </div>
+          </div>
+          <div id="excludedEditor" class="editor" hidden>
+            <textarea id="excluded" class="field mono" rows="10" spellcheck="false" aria-label="Excluded sites, one per line"></textarea>
+            <div class="editor-foot">
+              <p class="muted">One per line. <code>*</code> matches anything, <code>&lt;ip-address&gt;</code> any site opened by IP. Pages already stored from these sites are deleted.</p>
+              <button id="cancelExcluded" class="btn ghost sm" type="button">Cancel</button>
+              <button id="saveExcluded" class="btn sm" type="button">Save</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="data-h">
+        <div class="section-head">
+          <h2 id="data-h">Data</h2>
+        </div>
+        <div class="group">
+          <div class="row">
+            <div class="row-text">
+              <span class="label">Archive</span>
+              <p id="stats" class="muted tabular">Loading…</p>
+            </div>
+            <div class="row-control">
+              <button id="export" class="btn outline sm" type="button">Export</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-text">
+              <span class="label">Import from browser</span>
+              <p id="importStatus" class="muted">Copies everything the browser still has. Safe to run again.</p>
+            </div>
+            <div class="row-control">
+              <button id="reimport" class="btn outline sm" type="button">Import</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="danger-h">
+        <div class="section-head">
+          <h2 id="danger-h">Danger zone</h2>
+        </div>
+        <div class="group danger-group">
+          <div class="row">
+            <div class="row-text">
+              <span class="label">Delete archive</span>
+              <p class="muted">Deletes everything this extension stored: pages, visits, page text and the search index. Your browser history is not touched.</p>
+            </div>
+            <div class="row-control">
+              <button id="wipe" class="btn danger sm" type="button">Delete</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-foot muted">
+        <span id="shortcut"></span>
+        <span id="version" class="tabular"></span>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

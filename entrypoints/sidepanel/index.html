@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>odieus</title>
+  </head>
+  <body class="panel home">
+    <div id="progress" class="progress" hidden><div></div></div>
+
+    <header class="top">
+      <span id="status" class="status" aria-live="off"></span>
+      <button id="newChat" class="btn ghost icon-only sm" type="button" data-tip="New search" data-kbd="Ctrl+K" aria-label="New search" data-icon="newChat"></button>
+      <button id="openSettings" class="btn ghost icon-only sm" type="button" data-tip="Settings" aria-label="Settings" data-icon="settings"></button>
+    </header>
+
+    <main id="thread" class="thread">
+      <section id="empty" class="empty">
+        <h1>What are you looking for?</h1>
+      </section>
+    </main>
+
+    <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+
+    <footer class="dock">
+      <div id="suggest" class="suggest" role="listbox" aria-label="Matches on this device" hidden></div>
+      <form id="composer" class="composer">
+        <textarea
+          id="input"
+          rows="1"
+          placeholder="Describe a page you saw…"
+          aria-label="Search your history"
+          role="combobox"
+          aria-autocomplete="list"
+          aria-controls="suggest"
+          aria-expanded="false"
+          autocomplete="off"
+          spellcheck="false"
+        ></textarea>
+        <button id="send" class="send" type="submit" aria-label="Ask" data-tip="Ask" data-kbd="Enter" disabled></button>
+      </form>
+    </footer>
+
+    <!-- Below the composer while nothing has been asked yet. -->
+    <section id="below" class="below">
+      <div class="examples" role="list" aria-label="Try asking">
+        <button class="example" type="button" role="listitem" data-icon="search"><span>The math app where I typed integrals</span></button>
+        <button class="example" type="button" role="listitem" data-icon="clock"><span>Hotels I compared last week</span></button>
+        <button class="example" type="button" role="listitem" data-icon="history"><span>What I opened right after the Stripe docs</span></button>
+      </div>
+
+      <div id="keyCallout" class="callout" hidden>
+        <span data-icon="key"></span>
+        <div>
+          <p><strong>Add an API key</strong></p>
+          <p class="muted">Needed to ask the AI. Matches on this device work without one.</p>
+        </div>
+        <button id="addKey" class="btn outline sm" type="button">Settings</button>
+      </div>
+
+      <p class="fineprint">Your history stays on this device. Only the closest matches are sent to the AI.</p>
+    </section>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

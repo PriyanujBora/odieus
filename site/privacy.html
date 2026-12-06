@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy policy · odieus</title>
+    <meta name="description" content="What odieus stores, what it sends to the AI provider you choose, and how to delete it." />
+    <link rel="canonical" href="https://odieus.com/privacy" />
+    <meta name="theme-color" content="#09090a" />
+    <link rel="icon" href="icon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="icon-128.png" />
+    <link rel="preload" href="fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="./" aria-label="odieus home"><img src="icon-48.png" width="22" height="22" alt="" />odieus</a>
+        <nav class="links" aria-label="Sections">
+          <a href="./#search">Search</a>
+          <a href="./#privacy">Privacy</a>
+          <a href="./#pricing">Pricing</a>
+          <a href="./#faq">Questions</a>
+        </nav>
+        <a class="btn btn-sm" data-cta href="https://chromewebstore.google.com/"><span class="label">Add to Chrome</span></a>
+      </div>
+    </header>
+
+    <main class="wrap legal">
+      <h1 class="duo"><strong>Privacy policy</strong> Your history stays on your device. This page says exactly what that means.</h1>
+      <p class="legal-date">Last updated December 6, 2026</p>
+
+      <section>
+        <h2>The short version</h2>
+        <ul>
+          <li>odieus keeps its copy of your browsing history in your browser, on your device. There is no odieus server, account or cloud copy.</li>
+          <li>When you ask a question, your question and the few closest matching pages go straight from your browser to the AI provider you set up, with your own key. Nothing is sent before you ask, and nothing is sent at all without a key.</li>
+          <li>No analytics, no ads, no tracking, and your data is never sold or shared.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What odieus stores on your device</h2>
+        <ul>
+          <li><strong>Your browsing history:</strong> the title, address and visit times of pages you open. On install, odieus copies the history your browser still has, then adds new visits as you browse.</li>
+          <li><strong>Page text, only if you turn it on.</strong> With “Save page text” on, odieus saves the readable text of the pages you visit, so you can search what they said. It is off by default.</li>
+          <li><strong>A search index</strong> built from the above by a small model that runs inside the extension.</li>
+          <li><strong>Your settings and API key</strong>, in the browser’s extension storage on this device. They are never synced to other devices.</li>
+        </ul>
+        <p>All of it lives in your browser profile, in the extension’s own storage. odieus never sees it.</p>
+      </section>
+
+      <section>
+        <h2>What is never stored</h2>
+        <ul>
+          <li>Pages on sites in your excluded list. By default that covers banking, health, email and sign-in pages, local servers and common adult sites, and you can add your own. Adding a site also deletes what was already saved from it.</li>
+          <li>Anything in incognito or private windows. odieus does not run there.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>What leaves your device</h2>
+        <p>Only when you ask a question, and only to the AI provider you chose (DeepSeek unless you change it):</p>
+        <ul>
+          <li>your question, and the current date and time so it can understand “yesterday” or “last week”;</li>
+          <li>the closest matching pages: their site and path (never the full address with its query string), title, last visit date and visit count;</li>
+          <li>if the AI needs more, a few more matches, the pages you opened just before or after one of them (at most 20), or the sites you visited most in a period;</li>
+          <li>if you turned on “Save page text” and the AI asks to read a page, part of that page’s saved text.</li>
+        </ul>
+        <p>Every step shows in the side panel, and you can open it to see exactly what was sent. The “Test” button in Settings sends one request with your key to check that it works. The provider handles what it receives under its own privacy policy. odieus is not involved: the request goes from your browser to the provider directly.</p>
+      </section>
+
+      <section>
+        <h2>Deleting your data</h2>
+        <ul>
+          <li>When you delete history in your browser, odieus deletes the same pages from its copy. This is on by default and can be turned off in Settings.</li>
+          <li>Settings has <strong>Delete archive</strong>, which removes everything odieus stored, and <strong>Export</strong>, which saves a copy as a file.</li>
+          <li>Removing the extension deletes everything it stored, including your key.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Why odieus asks for each permission</h2>
+        <ul>
+          <li><strong>History:</strong> to copy and search your browsing history.</li>
+          <li><strong>Storage and unlimited storage:</strong> to keep that copy, its search index and your settings on your device.</li>
+          <li><strong>Side panel, offscreen and favicon</strong> (Chrome and Edge): to show odieus beside the page, build the search index while the panel is closed, and show site icons from the browser’s own cache without contacting any site.</li>
+          <li><strong>Scripting and access to all sites:</strong> asked for only when you turn on “Save page text”, to read the text of pages you visit.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Limited use</h2>
+        <p>odieus uses your data only to search your history for you. Its use of information received from Chrome follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. Your data is not transferred to anyone except the AI provider you chose, when you ask, and is never used for advertising, credit decisions or anything unrelated to finding your pages.</p>
+      </section>
+
+      <section>
+        <h2>This website</h2>
+        <p>odieus.com sets no cookies and runs no analytics or third-party scripts. Its fonts are served from the site itself. Like any website, the server that hosts it may keep standard request logs.</p>
+      </section>
+
+      <section>
+        <h2>Changes</h2>
+        <p>If this policy changes, the date at the top changes with it. If odieus ever starts sending anything new off your device, it will ask you first.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-base">
+        <p>© 2026 odieus · <a href="privacy.html">Privacy policy</a></p>
+        <p>Works in Chrome, Edge, Brave, Arc, Opera, Vivaldi and Firefox.</p>
+      </div>
+    </footer>
+  </body>
+</html>

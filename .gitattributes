@@ -1,0 +1,5 @@
+# Keep LF line endings in the repository and the working copy, as the files are written.
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.onnx binary

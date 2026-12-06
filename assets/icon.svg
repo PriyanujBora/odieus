@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- A clock face inside a magnifier lens: "search your past". -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="#0a0a0a"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+  <circle cx="56" cy="56" r="27" fill="none" stroke="#fafafa" stroke-width="9"/>
+  <path d="M56 42v14l9 6" fill="none" stroke="#fafafa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M76.5 76.5 96 96" stroke="#fafafa" stroke-width="11" stroke-linecap="round"/>
+</svg>
