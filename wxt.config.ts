@@ -3,6 +3,15 @@ import { defineConfig } from 'wxt';
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
+  // Store uploads: .output/odieus-1.0.0-chrome.zip, and for Firefox also the
+  // source code zip that addons.mozilla.org asks for when code is bundled.
+  zip: {
+    artifactTemplate: 'odieus-{{version}}-{{browser}}.zip',
+    sourcesTemplate: 'odieus-{{version}}-sources.zip',
+    // The search model is downloaded again by `npm install`; the website and
+    // research notes are not part of the extension.
+    excludeSources: ['public/models/**', 'site/**', 'wrangler.jsonc', 'reports/**', 'research_notes/**', 'assets/logo-concepts/**'],
+  },
   // `npm run dev` opens Chrome with its own profile kept in .wxt/chrome-data,
   // so your saved key, settings and archive survive restarts of the dev server.
   // This profile is separate from your everyday Chrome and starts with no history.
@@ -23,6 +32,7 @@ export default defineConfig({
   manifest: ({ browser }) => ({
     name: 'odieus',
     description: 'Find anything you have seen on the web. Ask in your own words; your history stays on this device.',
+    homepage_url: 'https://odieus.com',
     // No host permissions at install time. Page capture (all sites) and the
     // AI provider's origin are requested at runtime, only when the user turns
     // those features on. `favicon` (Chromium only) shows site icons from the
