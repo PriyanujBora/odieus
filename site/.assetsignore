@@ -1,0 +1,2 @@
+# Not served: the shader's source (bundled into beams.js by npm run site:build).
+src

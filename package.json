@@ -18,7 +18,9 @@
     "e2e": "node scripts/e2e/chrome.mjs",
     "e2e:firefox": "node scripts/e2e/firefox.mjs",
     "e2e:live": "node scripts/e2e/live.mjs",
-    "site:build": "node scripts/build-site.mjs"
+    "site:build": "node scripts/build-site.mjs",
+    "site:dev": "wrangler dev --port 8787",
+    "site:deploy": "wrangler deploy"
   },
   "dependencies": {
     "@huggingface/transformers": "^4.3.2",
@@ -35,6 +37,7 @@
     "vite": "^8.4.1",
     "vitest": "^5.1.2",
     "web-ext": "^10.9.0",
+    "wrangler": "^4.171.0",
     "wxt": "^0.21.5"
   }
 }

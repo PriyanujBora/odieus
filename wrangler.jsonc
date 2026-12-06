@@ -1,0 +1,17 @@
+// odieus.com on Cloudflare Workers: static assets only, no Worker code.
+// Deploy with `npm run site:deploy`; preview locally with `npm run site:dev`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "odieus-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    // /privacy serves privacy.html, and privacy.html redirects to /privacy.
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // Turn off the workers.dev address once odieus.com serves the site, so the
+  // page lives at one address only.
+  "workers_dev": true,
+  "preview_urls": false
+}

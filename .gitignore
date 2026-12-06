@@ -12,3 +12,6 @@ stats.html
 # The search model (23 MB). `npm install` downloads it again from a pinned
 # revision and checks its hashes (scripts/prepare-assets.mjs).
 public/models/
+
+# Wrangler's local dev state and caches
+.wrangler/

@@ -1826,6 +1826,22 @@ em {
   }
 }
 
+/* 404: the closing call's icon, a two-tone line and a way home. */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  text-align: center;
+}
+.not-found img {
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px oklch(1 0 0 / 12%), 0 24px 60px -12px oklch(0 0 0 / 90%);
+}
+
 /* Privacy policy: one readable column under the same nav and footer. */
 .legal {
   max-width: 760px;
