@@ -1,8 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- A clock face inside a magnifier lens: "search your past". -->
+  <!-- odieus: an amber o behind a white d, the first two letters of the name.
+       The o is the page you saw before; the d brings it to the front again.
+       A tile-coloured outline round the d leaves a small gap where they cross.
+       16 and 32 px use icon-small.svg, the same mark with heavier strokes. -->
   <rect x="4" y="4" width="120" height="120" rx="28" fill="#0a0a0a"/>
-  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
-  <circle cx="56" cy="56" r="27" fill="none" stroke="#fafafa" stroke-width="9"/>
-  <path d="M56 42v14l9 6" fill="none" stroke="#fafafa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M76.5 76.5 96 96" stroke="#fafafa" stroke-width="11" stroke-linecap="round"/>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
+  <g transform="translate(10.44 6.89) scale(.8889)">
+    <circle cx="48" cy="50" r="23" fill="none" stroke="#fbb360" stroke-width="11"/>
+    <circle cx="72" cy="78" r="23" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="20"/>
+    <rect x="85" y="22" width="20" height="85" fill="#0a0a0a"/>
+    <circle cx="72" cy="78" r="23" fill="none" stroke="#fafafa" stroke-width="12"/>
+    <rect x="89" y="26" width="12" height="81" fill="#fafafa"/>
+  </g>
 </svg>
