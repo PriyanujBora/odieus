@@ -40,25 +40,14 @@ async function detectBrowser() {
 const COLOUR_LOGOS = new Set(['chrome', 'firefox', 'edge', 'brave', 'opera', 'vivaldi']);
 
 /**
- * A browser's logo as an outline in the text colour: the mark's shapes are
- * traced, not filled, with a hairline that stays the same width whatever the
- * logo's own viewBox. Where a colour version exists it sits underneath and
- * fades in when the button is hovered or focused.
+ * A browser's logo as a line icon in the text colour (logos.js). Where a
+ * colour version exists it sits underneath and fades in when the button is
+ * hovered or focused.
  */
 function logo(kind) {
-  const [viewBox, d] = LOGOS[kind];
-  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', viewBox);
-  svg.setAttribute('fill', 'none');
-  svg.setAttribute('stroke', 'currentColor');
-  svg.setAttribute('stroke-width', '1.25');
-  svg.setAttribute('stroke-linejoin', 'round');
-  svg.setAttribute('aria-hidden', 'true');
-  svg.classList.add('logo-mono');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  path.setAttribute('d', d);
-  path.setAttribute('vector-effect', 'non-scaling-stroke');
-  svg.append(path);
+  const t = document.createElement('template');
+  t.innerHTML = `<svg class="logo-mono" viewBox="2.25 2.25 19.5 19.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${LOGOS[kind]}</svg>`;
+  const svg = t.content.firstElementChild;
 
   const wrap = document.createElement('span');
   wrap.className = 'icon logo';
