@@ -34,12 +34,18 @@ body.panel {
 .status {
   flex: 1;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   color: var(--fg-muted);
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
+}
+.status-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .status.warn {
   color: var(--destructive);
@@ -227,6 +233,10 @@ body.panel {
   height: 14px;
   color: var(--fg-faint);
   transition: transform var(--dur) var(--ease-out);
+}
+.trace.running > summary .chev,
+.trace:not(.running) > summary .scan {
+  display: none;
 }
 .trace[open] > summary .chev,
 .step[open] > summary .chev {

@@ -53,6 +53,30 @@ export function icon(name: IconName, size = 16): SVGSVGElement {
   return svg;
 }
 
+let scanIds = 0;
+
+/**
+ * The odieus mark, working: a ring with a scan line through it. The line (and
+ * the cut it makes in the ring) runs up and down while something is in
+ * progress; with reduced motion it holds still, like the logo. Styles: `.scan`
+ * in theme.css. Each copy needs its own mask id.
+ */
+export function scanMark(size = 14): SVGSVGElement {
+  const id = `scan-cut-${++scanIds}`;
+  const t = document.createElement('template');
+  t.innerHTML =
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">` +
+    `<mask id="${id}" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">` +
+    `<rect width="24" height="24" fill="#fff"/><rect class="scan-move" y="10.25" width="24" height="3.5" fill="#000"/></mask>` +
+    `<circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="3" mask="url(#${id})"/>` +
+    `<line class="scan-move scan-beam" x1="1.5" y1="12" x2="22.5" y2="12" stroke-width="1.75" stroke-linecap="round"/></svg>`;
+  const svg = t.content.firstElementChild as SVGSVGElement;
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.classList.add('scan');
+  return svg;
+}
+
 /** Fill every `[data-icon]` placeholder in static HTML. */
 export function hydrateIcons(root: ParentNode = document): void {
   for (const el of root.querySelectorAll<HTMLElement>('[data-icon]')) {

@@ -738,6 +738,29 @@ em {
 .trace .i {
   color: oklch(0.556 0 0);
 }
+/* While it works, the odieus mark stands where the chevron will be. */
+.trace.live > svg:not(.scan),
+.trace:not(.live) > .scan {
+  display: none;
+}
+.trace .scan {
+  flex: none;
+  color: oklch(0.708 0 0);
+}
+.scan-beam {
+  stroke: var(--amber);
+}
+.scan-move {
+  animation: scan 1.2s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+}
+@keyframes scan {
+  from {
+    transform: translateY(-4.5px);
+  }
+  to {
+    transform: translateY(4.5px);
+  }
+}
 .trace .ms {
   margin-left: auto;
   color: oklch(0.556 0 0);
@@ -2125,7 +2148,8 @@ em {
   .key,
   .packet,
   .map-lines line,
-  .trace.live .label {
+  .trace.live .label,
+  .scan-move {
     animation: none;
   }
   .trace.live .label {

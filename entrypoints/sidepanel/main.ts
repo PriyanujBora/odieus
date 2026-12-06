@@ -5,7 +5,7 @@ import { runAgent, type AgentEvent } from '@/lib/agent';
 import { getAllPages, getPage, getVisitsBetween, getVisitsForUrl } from '@/lib/db';
 import { examplesFrom, headingFrom } from '@/lib/examples';
 import { initTooltips, setTip } from '@/lib/tooltip';
-import { hydrateIcons, icon, type IconName } from '@/lib/icons';
+import { hydrateIcons, icon, scanMark, type IconName } from '@/lib/icons';
 import { getImportStatus } from '@/lib/importer';
 import { isDeepSeek, type ChatMessage } from '@/lib/llm';
 import { PageRefs } from '@/lib/refs';
@@ -26,6 +26,11 @@ const input = $<HTMLTextAreaElement>('input');
 const send = $<HTMLButtonElement>('send');
 const suggest = $('suggest');
 const statusEl = $('status');
+// The status line: the working mark (while importing or indexing), then the text.
+const statusScan = scanMark(12);
+const statusText = document.createElement('span');
+statusText.className = 'status-text';
+statusEl.append(statusScan, statusText);
 const progress = $('progress');
 const live = $('live');
 const keyCallout = $('keyCallout');
@@ -131,7 +136,8 @@ function renderStatus() {
       detail = `Search by meaning is unavailable: ${semantic.failed}`;
     }
   }
-  statusEl.textContent = text;
+  statusText.textContent = text;
+  statusScan.style.display = share === null ? 'none' : '';
   setTip(statusEl, detail || null);
   statusEl.classList.toggle('warn', warn);
   progress.hidden = share === null;
@@ -277,7 +283,8 @@ class TurnView {
     this.traceTime = el('span', 'time');
     const chev = icon('chevron', 14);
     chev.classList.add('chev');
-    this.trace = el('details', 'trace running', el('summary', '', chev, this.traceLabel, this.traceTime));
+    // While it runs, the working mark stands where the chevron will be.
+    this.trace = el('details', 'trace running', el('summary', '', chev, scanMark(14), this.traceLabel, this.traceTime));
     this.trace.open = true;
     this.steps = el('ol', 'steps');
     this.trace.append(this.steps);

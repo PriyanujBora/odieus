@@ -1,15 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- odieus: an amber o behind a white d, the first two letters of the name.
-       The o is the page you saw before; the d brings it to the front again.
-       A tile-coloured outline round the d leaves a small gap where they cross.
-       16 and 32 px use icon-small.svg, the same mark with heavier strokes. -->
+  <!-- odieus: a ring with a scan line through it. The cut runs across the
+       ring and lights up amber where it passes: something found.
+       16 and 32 px use icon-small.svg, the same mark with heavier strokes.
+       The side panel animates the line up and down while it works. -->
+  <defs>
+    <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="128">
+      <rect width="128" height="128" fill="#fff"/>
+      <rect y="52" width="128" height="10" fill="#000"/>
+    </mask>
+  </defs>
   <rect x="4" y="4" width="120" height="120" rx="28" fill="#0a0a0a"/>
-  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" fill="none" stroke="#fff" stroke-opacity=".12"/>
-  <g transform="translate(10.44 6.89) scale(.8889)">
-    <circle cx="48" cy="50" r="23" fill="none" stroke="#fbb360" stroke-width="11"/>
-    <circle cx="72" cy="78" r="23" fill="#0a0a0a" stroke="#0a0a0a" stroke-width="20"/>
-    <rect x="85" y="22" width="20" height="85" fill="#0a0a0a"/>
-    <circle cx="72" cy="78" r="23" fill="none" stroke="#fafafa" stroke-width="12"/>
-    <rect x="89" y="26" width="12" height="81" fill="#fafafa"/>
-  </g>
+  <rect x="4.5" y="4.5" width="119" height="119" rx="27.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
+  <circle cx="64" cy="64" r="29" fill="none" stroke="#fafafa" stroke-width="13" mask="url(#cut)"/>
+  <line x1="22" y1="57" x2="106" y2="57" stroke="#fbb360" stroke-width="5" stroke-linecap="round"/>
 </svg>

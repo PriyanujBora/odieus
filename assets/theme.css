@@ -28,6 +28,8 @@
   --radius-card: 14px;
   /* A control raised above whatever it sits on (the chosen segment). */
   --raised: oklch(1 0 0);
+  /* The amber of the odieus mark: its scan line, and nothing else. */
+  --brand: oklch(0.7 0.15 62);
   --tip-bg: oklch(0.205 0 0);
   --tip-fg: oklch(0.985 0 0);
   --tip-kbd: oklch(1 0 0 / 14%);
@@ -78,6 +80,7 @@
     --card-border: oklch(1 0 0 / 8%);
     --card-shadow: none;
     --raised: oklch(0.3 0 0);
+    --brand: oklch(0.82 0.13 68);
     --tip-bg: oklch(0.27 0 0);
     --tip-fg: oklch(0.985 0 0);
     --tip-kbd: oklch(1 0 0 / 12%);
@@ -469,5 +472,30 @@ kbd,
   from {
     opacity: 0;
     transform: scale(0.97);
+  }
+}
+
+/* The odieus mark, working (scanMark in lib/icons.ts): the scan line and the
+   cut it makes in the ring run up and down together. */
+.scan {
+  flex: none;
+}
+.scan-beam {
+  stroke: var(--brand);
+}
+.scan-move {
+  animation: scan 1.2s var(--ease-in-out) infinite alternate;
+}
+@keyframes scan {
+  from {
+    transform: translateY(-4.5px);
+  }
+  to {
+    transform: translateY(4.5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scan-move {
+    animation: none;
   }
 }
