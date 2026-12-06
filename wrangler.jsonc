@@ -10,6 +10,10 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // odieus.com, as a Workers custom domain (Cloudflare creates its DNS record
+  // and certificate). Needs odieus.com added to this Cloudflare account and its
+  // nameservers moved from Spaceship to Cloudflare; uncomment once that is active.
+  // "routes": [{ "pattern": "odieus.com", "custom_domain": true }],
   // Turn off the workers.dev address once odieus.com serves the site, so the
   // page lives at one address only.
   "workers_dev": true,
