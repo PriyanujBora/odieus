@@ -7,7 +7,7 @@ stats.html
 # Secrets and local-only settings
 .env
 .env.*
-.claude/settings.local.json
+.claude/
 
 # The search model (23 MB). `npm install` downloads it again from a pinned
 # revision and checks its hashes (scripts/prepare-assets.mjs).

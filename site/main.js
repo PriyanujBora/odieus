@@ -3,10 +3,10 @@
  * visitor is using, and plays the panel demo.
  */
 
-// The store listings. Replace the IDs once each store has published odieus.
+// The store listings. Each link works once its store has published odieus.
 const STORES = {
-  chrome: 'https://chromewebstore.google.com/detail/odieus/CHROME_EXTENSION_ID',
-  edge: 'https://microsoftedge.microsoft.com/addons/detail/odieus/EDGE_EXTENSION_ID',
+  chrome: 'https://chromewebstore.google.com/detail/odieus/gflmdfjenbboipfiekcocheplohoelcc',
+  edge: 'https://microsoftedge.microsoft.com/addons/detail/odieus/dllebkffcfidahokkcejpkhaggfoiepc',
   firefox: 'https://addons.mozilla.org/firefox/addon/odieus/',
 };
 const STORE_NAMES = { chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox' };
