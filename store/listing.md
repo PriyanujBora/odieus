@@ -126,7 +126,7 @@ No account needed. After install, a welcome tab opens: click "Agree and copy my 
 - Data collection is declared in the manifest (`browsingActivity`, `searchTerms`, `websiteContent`), and AMO shows it at install.
 - Screenshots: the same five. AMO takes any size, and 1280×800 is fine.
 - Summary: the one above. Description: the one above (AMO allows basic HTML/Markdown).
-- License: pick one in the form (for example "All Rights Reserved" if you keep the code closed).
+- License: MIT License, the same as `LICENSE` in the repository.
 
 Paste this into the "Notes to reviewer" field:
 

@@ -104,3 +104,7 @@ The research behind these choices, including which token-saving tricks hold up a
 ## Not done
 
 - **Encrypting the archive at rest.** Left out on purpose: the extension would have to keep the decryption key in the same browser storage as the archive, which protects nothing against someone who can read the profile. A passphrase asked for on every browser start would protect it, at a real cost in convenience. Full-disk encryption (BitLocker, FileVault) protects the archive, the browser's own history and the key together.
+
+## License
+
+The code is under the [MIT License](LICENSE). Some files have their own terms: the Inter font in `site/fonts/` (SIL Open Font License), the Lucide icons (ISC), and the browser logos in `site/logos/`, which are trademarks of their owners (see `site/logos/NOTICE.txt`).
