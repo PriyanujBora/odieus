@@ -1615,6 +1615,25 @@ em {
   color: var(--fg);
 }
 
+.source {
+  max-width: 54ch;
+  margin: 72px auto 0;
+  color: var(--fg-2);
+  font-size: 16px;
+  text-align: center;
+  text-wrap: balance;
+}
+.source strong {
+  color: var(--fg);
+  font-weight: 500;
+}
+.source a,
+.faq details a {
+  color: var(--fg);
+  text-underline-offset: 3px;
+  text-decoration-color: oklch(1 0 0 / 30%);
+}
+
 /* Pricing */
 .plans {
   display: grid;
