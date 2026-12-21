@@ -235,12 +235,28 @@ async function main() {
     for (const s of BEFORE_INSTALL) await browsing.goto(s.url);
     ok(`${BEFORE_INSTALL.length} pages visited`);
 
-    step('Install: history import, and the sidebar opens and indexes');
+    step('Install: nothing is copied before the user agrees');
     const { value: addon } = await mn.send('Addon:Install', { path: EXT, temporary: true });
     assert.equal(addon, ADDON_ID);
     // An add-on page to read the archive from; it doesn't count as an open panel.
     const probe = await openTab(`${base}/options.html`);
     const importState = () => probe.eval(`browser.storage.local.get('importStatus').then((s) => s.importStatus?.state)`);
+    await waitFor('the question', () => probe.eval(`!!document.getElementById('agree')`));
+    // A visit (to the site that is the busiest anyway) and a forced import, while undecided.
+    await browsing.goto(BEFORE_INSTALL.find((s) => s.url.includes('stripe-docs')).url);
+    await probe.eval(`browser.runtime.sendMessage({ type: 'reimport' }).catch(() => {})`);
+    await sleep(1500);
+    assert.deepEqual(await probe.eval(`indexedDB.databases().then((d) => d.map((x) => x.name))`), [], 'no archive before agreeing');
+    assert.equal(await importState(), undefined, 'no import before agreeing');
+    await probe.shot('0-consent');
+    await mn.send('Marionette:SetContext', { value: 'chrome' });
+    const { value: asking } = await mn.send('WebDriver:TakeScreenshot', { full: false, hash: false });
+    await mn.send('Marionette:SetContext', { value: 'content' });
+    await writeFile(join(OUT, '0-consent-sidebar.png'), Buffer.from(asking, 'base64'));
+    ok('the settings page asks; a visit and a forced import stored nothing');
+
+    step('Agree: history import, and the open sidebar indexes');
+    await probe.eval(`document.getElementById('agree').click()`);
     await waitFor('import done', async () => (await importState()) === 'done').catch(async (e) => {
       console.error('location:', await probe.eval('location.href'), 'has browser:', await probe.eval(`typeof browser`));
       console.error('storage:', await probe.eval(`browser.storage.local.get(null)`));

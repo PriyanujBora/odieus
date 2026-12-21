@@ -211,6 +211,7 @@ async function main() {
     const base = `chrome-extension://${id}`;
     const swTarget = await waitFor('service worker', () => [...targets.values()].find((t) => t.type === 'service_worker' && t.url.startsWith(base)));
     const sw = await attach(swTarget.targetId);
+    await sw.eval(`chrome.storage.local.set({ consent: { version: 1, at: Date.now() } })`);
     await waitFor('import done', async () => (await sw.eval(`chrome.storage.local.get('importStatus').then((s) => s.importStatus?.state)`)) === 'done');
     const db = (body) =>
       sw.eval(`new Promise((resolve, reject) => {

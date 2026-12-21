@@ -1,8 +1,9 @@
 import { browser } from 'wxt/browser';
+import { hasConsent, onConsent } from '@/lib/consent';
 import { addVisits, clearArchive, deleteUrls, getPage, purgeExcluded, setPageText, upsertPages, visitId } from '@/lib/db';
 import { shouldMirrorRemoval } from '@/lib/deletions';
 import { domainOf, isExcluded, isWebUrl } from '@/lib/exclusions';
-import { importBrowserHistory } from '@/lib/importer';
+import { getImportStatus, importBrowserHistory } from '@/lib/importer';
 import { loadSettings, onSettingsChanged } from '@/lib/settings';
 import type { Settings } from '@/lib/types';
 import { PANEL_PORT, type ArchiveChange, type IndexerMessage } from '@/lib/messages';
@@ -38,6 +39,7 @@ async function indexerRunning(): Promise<boolean> {
 }
 
 async function startIndexer() {
+  if (!(await hasConsent())) return;
   const settings = await loadSettings();
   if (!settings.semanticSearch || (await panelOpen()) || (await indexerRunning())) return;
   if (import.meta.env.FIREFOX) {
@@ -95,11 +97,11 @@ async function backfillTitle(url: string, since: number) {
 const CAPTURE_SCRIPT_ID = 'page-capture';
 const ALL_SITES = { origins: ['<all_urls>'] };
 
-/** Register the capture content script only while capture is on and permitted. */
+/** Register the capture content script only while capture is on, agreed to and permitted. */
 async function syncCaptureScript(settings: Settings) {
   const registered = await browser.scripting.getRegisteredContentScripts({ ids: [CAPTURE_SCRIPT_ID] });
   const permitted = await browser.permissions.contains(ALL_SITES);
-  const want = settings.captureEnabled && permitted;
+  const want = settings.captureEnabled && permitted && (await hasConsent());
   if (want && registered.length === 0) {
     await browser.scripting.registerContentScripts([
       {
@@ -115,6 +117,14 @@ async function syncCaptureScript(settings: Settings) {
   }
 }
 
+/** Copy the browser's history, then index it. Does nothing until the user has agreed. */
+async function importHistory() {
+  if (!(await hasConsent())) return;
+  await importBrowserHistory((await loadSettings()).excludedPatterns);
+  announce({ reload: true });
+  void startIndexer();
+}
+
 export default defineBackground(() => {
   // The toolbar button opens the panel: Chrome's side panel, or Firefox's sidebar.
   browser.sidePanel?.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
@@ -127,19 +137,24 @@ export default defineBackground(() => {
   }
 
   browser.runtime.onInstalled.addListener(async ({ reason }) => {
-    const settings = await loadSettings();
-    await syncCaptureScript(settings);
-    if (reason === 'install') {
-      // First run: a welcome tab that shows the import, asks for the key and
-      // says where odieus lives. Opened first, so the import is shown as it runs.
+    await syncCaptureScript(await loadSettings());
+    // First run, or an update that changed what is stored or sent: a tab that
+    // asks to copy the history, then shows the import, asks for the key and
+    // says where odieus lives.
+    if ((reason === 'install' || reason === 'update') && !(await hasConsent())) {
       void browser.tabs.create({ url: browser.runtime.getURL('/options.html#welcome') }).catch(() => {});
-      await importBrowserHistory(settings.excludedPatterns);
     }
     void startIndexer();
   });
+  onConsent(async () => {
+    await syncCaptureScript(await loadSettings());
+    await importHistory();
+  });
   browser.runtime.onStartup.addListener(async () => {
     await syncCaptureScript(await loadSettings());
-    void startIndexer();
+    // Agreed, but the browser closed before the import began.
+    if ((await getImportStatus()).state === 'idle') await importHistory();
+    else void startIndexer();
   });
 
   // An open panel indexes by itself: pause the indexer while one is open.
@@ -169,7 +184,7 @@ export default defineBackground(() => {
 
   // Keep the archive current as the user browses.
   browser.history.onVisited.addListener(async (item) => {
-    if (!item.url || !isWebUrl(item.url)) return;
+    if (!item.url || !isWebUrl(item.url) || !(await hasConsent())) return;
     const settings = await loadSettings();
     if (isExcluded(item.url, settings.excludedPatterns)) return;
     const time = item.lastVisitTime ?? Date.now();
@@ -208,12 +223,7 @@ export default defineBackground(() => {
       return;
     }
     if (msg.type === 'reimport') {
-      void loadSettings()
-        .then((s) => importBrowserHistory(s.excludedPatterns))
-        .then(() => {
-          announce({ reload: true });
-          void startIndexer();
-        });
+      void importHistory();
       return;
     }
     if (msg.type === 'capture') {
@@ -221,7 +231,7 @@ export default defineBackground(() => {
       if (sender.id !== browser.runtime.id || !sender.tab || sender.tab.incognito) return;
       void (async () => {
         const settings = await loadSettings();
-        if (!settings.captureEnabled) return;
+        if (!settings.captureEnabled || !(await hasConsent())) return;
         if (!isWebUrl(msg.url) || isExcluded(msg.url, settings.excludedPatterns)) return;
         if (sender.tab?.url && sender.tab.url !== msg.url) return;
         await setPageText(msg.url, { title: msg.title, domain: domainOf(msg.url), text: msg.text, time: Date.now() });

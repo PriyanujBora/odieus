@@ -10,6 +10,15 @@ body {
   gap: 32px;
 }
 
+/* Before the user has agreed, only the question is shown. */
+.consenting .settings > :not(.page-head, #consent),
+.consenting .page-note {
+  display: none !important;
+}
+#consent:empty {
+  display: none;
+}
+
 .page-head {
   display: flex;
   align-items: center;

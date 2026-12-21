@@ -5,7 +5,7 @@
  * under *.test names, and the AI provider is a local stand-in that speaks the
  * OpenAI-compatible streaming API (no key needed).
  *
- * Covers: history import on install, indexing in the background while no panel
+ * Covers: nothing read before the user agrees, history import once they do, indexing in the background while no panel
  * is open, live archive updates in an open panel, as-you-type matches, the
  * agent loop (local matches in the question, a tool step, streamed answer,
  * citations), follow-ups extending the cached prefix, and the settings page.
@@ -64,7 +64,7 @@ async function main() {
     for (const s of BEFORE_INSTALL) await browsing.goto(s.url);
     ok(`${BEFORE_INSTALL.length} pages visited`);
 
-    step('Install: history import and background indexing');
+    step('Install: nothing is copied before the user agrees');
     const { id } = await cdp.send('Extensions.loadUnpacked', { path: EXT });
     const base = `chrome-extension://${id}`;
     const swTarget = await waitFor('service worker', () =>
@@ -72,6 +72,38 @@ async function main() {
     );
     const sw = await attach(swTarget.targetId);
     const importState = () => sw.eval(`chrome.storage.local.get('importStatus').then((s) => s.importStatus?.state)`);
+    await waitFor('welcome tab', () => [...targets.values()].some((t) => t.type === 'page' && t.url === `${base}/options.html#welcome`));
+    const welcome = await openTab(`${base}/options.html#welcome`, { width: 900, height: 900 });
+    await waitFor('the question', () => welcome.eval(`!!document.getElementById('agree')`));
+    assert.equal(await welcome.eval(`[...document.querySelectorAll('.settings > section')].some((s) => s.offsetParent)`), false, 'no settings before agreeing');
+    const asking = await openTab(`${base}/sidepanel.html`, { width: 380, height: 760 });
+    await waitFor('the question in the panel', () => asking.eval(`!!document.getElementById('agree')`));
+    assert.equal(await asking.eval(`!!document.getElementById('input').offsetParent`), false, 'no search before agreeing');
+    // A visit (to the site that is the busiest anyway) and a forced import, while undecided.
+    await browsing.goto(BEFORE_INSTALL.find((s) => s.url.includes('stripe-docs')).url);
+    await asking.eval(`chrome.runtime.sendMessage({ type: 'reimport' }).catch(() => {})`);
+    await sleep(1500);
+    // Not even an empty archive exists. (Opening it here would create it.)
+    assert.deepEqual(await sw.eval(`indexedDB.databases().then((d) => d.map((x) => x.name))`), [], 'no archive before agreeing');
+    assert.equal(await importState(), undefined, 'no import before agreeing');
+    assert.equal(indexerSeen, 0, 'no indexer before agreeing');
+    await welcome.shot('0-consent');
+    await asking.shot('0-consent-panel');
+    for (const [tab, name] of [[welcome, '0-consent-light'], [asking, '0-consent-panel-light']]) {
+      await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
+      await sleep(300);
+      await tab.shot(name);
+      await tab.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+    }
+    ok('the welcome tab and the panel both ask; a visit and a forced import stored nothing');
+    await asking.eval(`document.getElementById('notNow').click()`).catch(() => {}); // closes the page
+    await sleep(500);
+    assert.equal(await importState(), undefined, '"Not now" copies nothing');
+    if ([...targets.values()].some((t) => t.url === `${base}/sidepanel.html`)) await asking.close();
+    ok('"Not now" copies nothing');
+
+    step('Agree: history import and background indexing');
+    await welcome.eval(`document.getElementById('agree').click()`);
     await waitFor('import done', async () => (await importState()) === 'done');
     const counts = () =>
       sw.eval(`new Promise((resolve) => {
@@ -85,16 +117,14 @@ async function main() {
     await waitFor('all pages imported', async () => (await counts()).pages === BEFORE_INSTALL.length);
     ok(`${BEFORE_INSTALL.length} pages imported from browser history`);
 
-    // First run: install opens the welcome steps in a tab of their own.
-    await waitFor('welcome tab', () => [...targets.values()].some((t) => t.type === 'page' && t.url === `${base}/options.html#welcome`));
-    const welcome = await openTab(`${base}/options.html#welcome`, { width: 900, height: 900 });
+    // The question makes way for the welcome steps.
     await waitFor('import step ticked', () => welcome.eval(`document.getElementById('stepImport').classList.contains('done')`));
     const welcomeText = await welcome.eval(`document.getElementById('welcome').innerText`);
     assert.match(welcomeText, new RegExp(`${BEFORE_INSTALL.length} pages copied`));
     assert.match(welcomeText, /Alt\s*Shift\s*H/);
     assert.equal(await welcome.eval(`document.getElementById('stepKey').classList.contains('done')`), false, 'key step open without a key');
     await welcome.shot('0-welcome');
-    ok('install opened the welcome tab; the import step ticked itself off');
+    ok('the welcome steps followed; the import step ticked itself off');
     await waitFor('background index', async () => (await counts()).vectors === BEFORE_INSTALL.length, 60_000).catch(async (e) => {
       console.error('targets:', [...targets.values()].map((t) => `${t.type} ${t.url}`));
       console.error('contexts:', await sw.eval(`chrome.runtime.getContexts({}).then((c) => c.map((x) => x.contextType + ' ' + x.documentUrl))`));

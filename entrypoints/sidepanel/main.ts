@@ -1,6 +1,8 @@
 import '@/assets/theme.css';
 import './panel.css';
 import { browser } from 'wxt/browser';
+import { hasConsent, onConsent } from '@/lib/consent';
+import { consentView } from '@/lib/consent-view';
 import { runAgent, type AgentEvent } from '@/lib/agent';
 import { getAllPages, getPage, getVisitsBetween, getVisitsForUrl } from '@/lib/db';
 import { examplesFrom, headingFrom } from '@/lib/examples';
@@ -824,11 +826,26 @@ function connect() {
 }
 connect();
 
-void (async () => {
+/** Opens the panel for use. Runs once, after the user has agreed. */
+async function start() {
+  if (!document.body.classList.contains('consenting')) return;
+  document.body.classList.remove('consenting');
+  $('consent').remove();
+  input.focus();
   [settings, importStatus] = await Promise.all([loadSettings(), getImportStatus()]);
   renderKey();
   setBusy(false);
   renderStatus();
   await loadIndex();
-})();
-input.focus();
+}
+
+function closePanel() {
+  if (import.meta.env.FIREFOX) void (browser as unknown as { sidebarAction: { close(): Promise<void> } }).sidebarAction.close();
+  else window.close();
+}
+
+onConsent(() => void start());
+void hasConsent().then((yes) => {
+  if (yes) void start();
+  else $('consent').replaceChildren(consentView(closePanel));
+});

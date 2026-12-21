@@ -499,3 +499,60 @@ kbd,
     animation: none;
   }
 }
+
+/* ---------- The consent question (welcome tab and side panel) ---------- */
+.consent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+  animation: enter var(--dur-overlay) var(--ease-out);
+}
+.consent h1 {
+  font-size: var(--text-xl);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.consent p {
+  text-wrap: pretty;
+}
+.consent ul {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.consent li {
+  display: flex;
+  gap: 12px;
+}
+.consent li .icon {
+  margin-top: 2px;
+  color: var(--fg-muted);
+}
+.consent strong {
+  font-weight: 500;
+}
+.consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.consent-policy {
+  margin-top: 8px;
+  font-size: var(--text-sm);
+}
+.consent-policy a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

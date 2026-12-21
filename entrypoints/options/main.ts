@@ -1,6 +1,8 @@
 import '@/assets/theme.css';
 import './options.css';
 import { browser } from 'wxt/browser';
+import { hasConsent, onConsent } from '@/lib/consent';
+import { consentView } from '@/lib/consent-view';
 import { archiveStats, clearArchive, deleteVectors, getAllPages } from '@/lib/db';
 import { DEFAULT_EXCLUDED_PATTERNS, parsePatterns } from '@/lib/exclusions';
 import { hydrateIcons, icon } from '@/lib/icons';
@@ -324,7 +326,7 @@ wipe.addEventListener('click', async () => {
 wipe.addEventListener('blur', disarm);
 
 // --- Welcome (first run) ---------------------------------------------------
-// The tab the background opens on install. It walks through the three things a
+// The tab the background opens on install. Once the user has agreed, it walks through the three things a
 // new user has to know, and ticks each one off as it happens.
 
 const welcome = $('welcome');
@@ -414,13 +416,28 @@ async function render() {
   await Promise.all([renderStats(), renderImport(), renderFooter(), renderWelcome()]);
 }
 
+/** Closes this tab: the user said "Not now". The question comes back when they open odieus. */
+async function closeTab() {
+  const tab = await browser.tabs.getCurrent();
+  if (tab?.id !== undefined) await browser.tabs.remove(tab.id);
+}
+
+/** Shows the settings. Runs once, after the user has agreed. */
+async function start(welcomeFirst: boolean) {
+  if (!document.body.classList.contains('consenting')) return;
+  if (welcomeFirst) history.replaceState(null, '', '#welcome');
+  document.body.classList.remove('consenting');
+  $('consent').replaceChildren();
+  await render();
+}
+
 onSettingsChanged((s) => {
   settings = s;
   void renderWelcome();
 });
 
 browser.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local') return;
+  if (area !== 'local' || document.body.classList.contains('consenting')) return;
   if (changes.importStatus) {
     void renderImport();
     void renderWelcome();
@@ -429,4 +446,8 @@ browser.storage.onChanged.addListener((changes, area) => {
   if (changes.importStatus || changes.indexProgress) void renderStats();
 });
 
-void render();
+onConsent(() => void start(true));
+void hasConsent().then((yes) => {
+  if (yes) void start(false);
+  else $('consent').replaceChildren(consentView(() => void closeTab()));
+});

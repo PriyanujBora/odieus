@@ -6,17 +6,20 @@
     <meta name="manifest.open_in_tab" content="true" />
     <title>odieus settings</title>
   </head>
-  <body>
+  <body class="consenting">
     <main class="settings">
       <header class="page-head">
         <img src="/icon/48.png" width="40" height="40" alt="" />
         <div>
           <h1>odieus</h1>
-          <p class="muted">Changes save automatically.</p>
+          <p class="muted page-note">Changes save automatically.</p>
         </div>
       </header>
 
-      <!-- Shown once, in the tab that opens on install (options.html#welcome). -->
+      <!-- Until the user agrees to copying their history, only this and the header are shown. -->
+      <div id="consent"></div>
+
+      <!-- Shown once they agree, in the tab that opens on install (options.html#welcome). -->
       <section id="welcome" aria-labelledby="welcome-h" hidden>
         <div class="section-head">
           <h2 id="welcome-h">Welcome to odieus</h2>

@@ -6,6 +6,20 @@ body.panel {
   min-width: 280px;
 }
 
+/* ---------- Before the user has agreed ---------- */
+.consenting > :not(#consent) {
+  display: none !important;
+}
+#consent {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  padding: 24px 18px;
+}
+#consent > .consent {
+  margin: auto;
+}
+
 /* ---------- Top bar ---------- */
 .progress {
   position: fixed;
@@ -617,12 +631,6 @@ body.panel {
   color: var(--fg-muted);
 }
 
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
 @keyframes pop {
   from {
     opacity: 0;

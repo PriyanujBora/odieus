@@ -37,16 +37,16 @@ HOW IT WORKS
 • Opens in the side panel. Click the toolbar icon or press Alt+Shift+H.
 
 PRIVATE BY DESIGN
-• Your history is copied into storage on this device only. odieus has no servers and no account, and it collects nothing.
+• odieus asks before it copies your history. The copy is stored on this device only. odieus has no servers and no account, and it collects nothing.
 • Search by meaning uses a small model that runs inside the extension, on your device.
-• Only when you ask a question does anything leave the device: the question and its closest matching pages (title, site and path, visit times) go to the AI provider you set up with your own key. Query strings are left out.
+• Only when you ask a question does anything leave the device: the question and the pages and sites that help answer it (title, site and path, visit times) go to the AI provider you set up with your own key. Query strings are left out.
 • Banking, mail, health, sign-in pages, local servers and adult sites are excluded by default, and you can add your own. Excluded pages are never stored and never sent.
 • When you delete browser history, odieus deletes it too (you can turn this off).
 • Saving page text is off by default and asks for permission only when you turn it on.
 • It never runs in incognito windows.
 
 YOUR OWN AI KEY
-odieus is free. It uses an AI provider you choose with your own API key, which stays in this browser's storage. It is set up for DeepSeek, where a question typically costs a small fraction of a cent, and works with other OpenAI-compatible providers. Without a key, odieus still finds pages as you type.
+odieus is free. AI answers use a provider you choose with your own API key, which stays in this browser's storage. The provider charges you for what you use. It is set up for DeepSeek, where a question typically costs a small fraction of a cent, and works with other OpenAI-compatible providers. Without a key, odieus still finds pages as you type.
 ```
 
 ### Single purpose (Chrome)
@@ -72,10 +72,11 @@ odieus lets the user search their own browser history in natural language from a
 
 ### Data usage (Chrome privacy practices tab)
 
-Tick these data types: **Web history** and **Website content**.
+Tick these data types: **Web history**, **Website content** and **Authentication information**.
 
 - Web history: when the user asks a question, the question and the closest matching pages from their history (titles, sites, paths, visit times) are sent to the AI provider the user configured, using the user's own API key, to answer that question.
 - Website content: only if the user turns on "Save page text", saved text from a matching page may be included in that request.
+- Authentication information: the user's own AI provider API key. It is kept in local extension storage and sent only to that provider.
 
 Nothing is sent to the developer, and odieus has no server. Tick all three certifications:
 
@@ -86,11 +87,11 @@ Nothing is sent to the developer, and odieus has no server. Tick all three certi
 ### Notes for reviewers
 
 ```
-odieus works without an account. After install it opens a welcome tab and copies the browser history into local storage.
+odieus works without an account. After install it opens a welcome tab that says what is stored and what is sent. Click "Agree and copy my history": only then does it copy the browser history into local storage. The side panel asks the same question until it is answered.
 
 To try it without an AI key: open the side panel (toolbar icon or Alt+Shift+H) and type part of a page title you visited. Matching pages appear as you type. Enter shows the best matches.
 
-To try the AI answers: in the settings page (gear icon in the panel), paste a DeepSeek API key (https://platform.deepseek.com/api_keys) and ask a question in the panel, for example "the page I opened right after <site> today".
+To try the AI answers: in the settings page (top right of the panel), paste a DeepSeek API key (https://platform.deepseek.com/api_keys) and ask a question in the panel, for example "the page I opened right after <site> today".
 ```
 
 If you want reviewers to test the AI answers, put a separate, low-limit DeepSeek key in the test instructions field yourself, and revoke it after review.
@@ -98,11 +99,16 @@ If you want reviewers to test the AI answers, put a separate, low-limit DeepSeek
 ## Chrome Web Store
 
 - Package: `.output/odieus-1.0.0-chrome.zip`
-- Store icon: comes from the package (128 px, with clear space).
+- Store icon, if the form asks for one: `public/icon/128.png` (128 px, with clear space).
 - Screenshots (1280×800): `store/images/screenshot-1.png` to `screenshot-5.png`, in that order.
 - Small promo tile (440×280): `store/images/promo-small.png`
 - Marquee promo tile (1400×560): `store/images/promo-marquee.png`
 - Visibility: Public. Distribution: all regions.
+- Test instructions (the field is short):
+
+```
+No account needed. After install, a welcome tab opens: click "Agree and copy my history". Nothing is copied before that. Then click the toolbar icon (or Alt+Shift+H) and type part of a page title you have visited: matches appear as you type, with no AI key. AI answers are optional and need your own DeepSeek API key, added in Settings (top right of the panel).
+```
 
 ## Microsoft Edge Add-ons
 

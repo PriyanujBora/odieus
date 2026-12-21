@@ -95,6 +95,7 @@ async function main() {
     ok(`provider ${provider.host}, model ${provider.model}, thinking ${provider.thinking}; key present (not read)`);
 
     step('An archive of test pages only');
+    await chrome.sw.eval(`chrome.storage.local.set({ consent: { version: 1, at: Date.now() } })`);
     const browsing = await chrome.openTab('about:blank');
     for (const s of SITES) await browsing.goto(s.url);
     const counts = () =>
