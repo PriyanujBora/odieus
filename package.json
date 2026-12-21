@@ -3,6 +3,7 @@
   "description": "Privacy-first agentic search over your browser history",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "npm run assets && wxt",
